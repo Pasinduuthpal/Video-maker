@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
   <title>Cat Video Maker - Create Viral Short Videos</title>
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <div class="container">
     <!-- Header -->
@@ -19,13 +21,8 @@
     <section class="search-section">
       <div class="glass-panel">
         <div class="search-box">
-          <input 
-            type="text" 
-            id="searchInput" 
-            class="search-input" 
-            placeholder="Search for cat videos (e.g., 'cats playing', 'funny kittens')..."
-            autocomplete="off"
-          >
+          <input type="text" id="searchInput" class="search-input"
+            placeholder="Search for cat videos (e.g., 'cats playing', 'funny kittens')..." autocomplete="off">
           <button id="searchBtn" class="search-btn">
             <span id="searchBtnText">Search</span>
           </button>
@@ -47,7 +44,11 @@
         <span id="selectionCount" class="text-gradient"></span>
       </h2>
       <div id="videoGrid" class="video-grid"></div>
-      <div class="text-center mt-3">
+      <div class="text-center mt-3" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <button id="downloadRawBtn" class="btn btn-secondary btn-large" disabled>
+          <span>⬇️</span>
+          <span>Download Raw Videos</span>
+        </button>
         <button id="createVideoBtn" class="btn btn-primary btn-large" disabled>
           <span>✨</span>
           <span>Create Video</span>
@@ -61,7 +62,7 @@
         <span>🎬</span>
         <span>Video Editor</span>
       </h2>
-      
+
       <div class="editor-layout">
         <!-- Preview Panel -->
         <div class="editor-preview glass-panel">
@@ -93,13 +94,8 @@
           <!-- Text Overlays -->
           <div class="control-group">
             <label class="control-label">📝 Text Overlay</label>
-            <input 
-              type="text" 
-              id="textInput" 
-              class="search-input" 
-              placeholder="Add text to your video..."
-              style="margin-bottom: var(--spacing-sm);"
-            >
+            <input type="text" id="textInput" class="search-input" placeholder="Add text to your video..."
+              style="margin-bottom: var(--spacing-sm);">
             <label class="control-label" style="margin-top: var(--spacing-sm);">✨ Text Animation</label>
             <div class="effect-buttons" id="textAnimationsPanel"></div>
           </div>
@@ -121,4 +117,5 @@
   <script src="exporter.js" type="module"></script>
   <script src="app.js" type="module"></script>
 </body>
+
 </html>

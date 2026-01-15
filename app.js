@@ -30,6 +30,7 @@ class CatVideoMaker {
             videoGridSection: document.getElementById('videoGridSection'),
             videoGrid: document.getElementById('videoGrid'),
             selectionCount: document.getElementById('selectionCount'),
+            downloadRawBtn: document.getElementById('downloadRawBtn'),
             createVideoBtn: document.getElementById('createVideoBtn'),
             editorSection: document.getElementById('editorSection'),
             previewVideo: document.getElementById('previewVideo'),
@@ -118,6 +119,9 @@ class CatVideoMaker {
         this.elements.searchInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') this.searchVideos();
         });
+
+        // Download raw videos button
+        this.elements.downloadRawBtn.addEventListener('click', () => this.downloadRawVideos());
 
         // Create video button
         this.elements.createVideoBtn.addEventListener('click', () => this.createVideo());
@@ -267,6 +271,53 @@ class CatVideoMaker {
         const count = this.selectedVideos.length;
         this.elements.selectionCount.textContent = count > 0 ? `(${count} selected)` : '';
         this.elements.createVideoBtn.disabled = count === 0;
+        this.elements.downloadRawBtn.disabled = count === 0;
+    }
+
+    /**
+     * Download raw videos directly without processing
+     */
+    async downloadRawVideos() {
+        if (this.selectedVideos.length === 0) {
+            return;
+        }
+
+        this.showLoading(`Downloading ${this.selectedVideos.length} video(s)...`);
+
+        try {
+            for (let i = 0; i < this.selectedVideos.length; i++) {
+                const video = this.selectedVideos[i];
+                this.updateLoadingText(`Downloading video ${i + 1} of ${this.selectedVideos.length}...`);
+
+                // Fetch the video
+                const response = await fetch(video.url);
+                const blob = await response.blob();
+
+                // Create download link
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `cat-video-${i + 1}.mp4`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                // Small delay between downloads to avoid overwhelming the browser
+                if (i < this.selectedVideos.length - 1) {
+                    await new Promise(resolve => setTimeout(resolve, 500));
+                }
+            }
+
+            this.hideLoading();
+            alert(`Successfully downloaded ${this.selectedVideos.length} video(s)! Check your downloads folder.`);
+
+        } catch (error) {
+            console.error('Download error:', error);
+            alert(error.message || 'Failed to download videos. Please try again.');
+        } finally {
+            this.hideLoading();
+        }
     }
 
     /**
