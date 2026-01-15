@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create stunning 15-second vertical cat videos with effects and animations">
+  <title>Cat Video Maker - Create Viral Short Videos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="app-header">
+      <h1 class="app-title">🐱 Cat Video Maker</h1>
+      <p class="app-subtitle">Turn cute cat clips into viral 15-second vertical videos</p>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+      <div class="glass-panel">
+        <div class="search-box">
+          <input 
+            type="text" 
+            id="searchInput" 
+            class="search-input" 
+            placeholder="Search for cat videos (e.g., 'cats playing', 'funny kittens')..."
+            autocomplete="off"
+          >
+          <button id="searchBtn" class="search-btn">
+            <span id="searchBtnText">Search</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="loading">
+      <div class="spinner"></div>
+      <p class="loading-text" id="loadingText">Finding adorable cats...</p>
+    </div>
+
+    <!-- Video Grid Section -->
+    <section id="videoGridSection" class="video-grid-section hidden">
+      <h2 class="section-title">
+        <span>📹</span>
+        <span>Select Videos</span>
+        <span id="selectionCount" class="text-gradient"></span>
+      </h2>
+      <div id="videoGrid" class="video-grid"></div>
+      <div class="text-center mt-3">
+        <button id="createVideoBtn" class="btn btn-primary btn-large" disabled>
+          <span>✨</span>
+          <span>Create Video</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Editor Section -->
+    <section id="editorSection" class="editor-section">
+      <h2 class="section-title">
+        <span>🎬</span>
+        <span>Video Editor</span>
+      </h2>
+      
+      <div class="editor-layout">
+        <!-- Preview Panel -->
+        <div class="editor-preview glass-panel">
+          <div class="preview-canvas" id="previewCanvas">
+            <video id="previewVideo" controls playsinline></video>
+          </div>
+          <div class="mt-2" style="width: 100%; max-width: 360px;">
+            <button id="exportBtn" class="btn btn-primary btn-large">
+              <span>💾</span>
+              <span id="exportBtnText">Export Video</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Controls Panel -->
+        <div class="editor-controls">
+          <!-- Transitions -->
+          <div class="control-group">
+            <label class="control-label">🎭 Transitions</label>
+            <div class="effect-buttons" id="transitionsPanel"></div>
+          </div>
+
+          <!-- Filters -->
+          <div class="control-group">
+            <label class="control-label">🎨 Filters</label>
+            <div class="effect-buttons" id="filtersPanel"></div>
+          </div>
+
+          <!-- Text Overlays -->
+          <div class="control-group">
+            <label class="control-label">📝 Text Overlay</label>
+            <input 
+              type="text" 
+              id="textInput" 
+              class="search-input" 
+              placeholder="Add text to your video..."
+              style="margin-bottom: var(--spacing-sm);"
+            >
+            <label class="control-label" style="margin-top: var(--spacing-sm);">✨ Text Animation</label>
+            <div class="effect-buttons" id="textAnimationsPanel"></div>
+          </div>
+
+          <!-- Overlays -->
+          <div class="control-group">
+            <label class="control-label">⚡ Overlays</label>
+            <div class="effect-buttons" id="overlaysPanel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scripts - Loading order matters -->
+  <script src="config.js" type="module"></script>
+  <script src="video-processor.js" type="module"></script>
+  <script src="effects.js" type="module"></script>
+  <script src="exporter.js" type="module"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
